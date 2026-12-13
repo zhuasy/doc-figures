@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <title>One focus, many paths</title>
+  <text x="30" y="46" style="font:bold 22px var(--sans);fill:var(--ink)">One focus, many paths</text>
+  <g transform="translate(412 166)">
+    <g fill="none" stroke="var(--line)" stroke-width="1.6">
+      <ellipse rx="80" ry="64" cx="-48"/>
+      <ellipse rx="125" ry="75" cx="-100"/>
+      <ellipse rx="185" ry="96" cx="-158.1676"/>
+    </g>
+    <circle r="7" fill="var(--hilite)"/>
+    <path d="M12 0H84" stroke="var(--hilite)" stroke-dasharray="3 4"/>
+    <text x="94" y="5" style="fill:var(--hilite)">Shared focus</text>
+  </g>
+</svg>
