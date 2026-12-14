@@ -15,66 +15,10 @@
   --amber: #a16207; --amber-fill: #fef3c7;
 }
 
-* { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); }
-body {
-  width: var(--w, 900px); padding: 28px 30px 26px;
-  font: 15px/1.4 var(--sans); color: var(--body);
-  -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision;
-}
-code, .mono { font-family: var(--mono); font-size: .92em; }
-h1 { font-size: 22px; line-height: 1.25; color: var(--ink); margin: 0 0 5px; letter-spacing: -.01em; }
-.sub { color: var(--muted); margin: 0 0 24px; font-size: 15px; }
-#stage { position: relative; }
-h1:has(+ #stage) { margin-bottom: 22px; }
-.heading { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
-
-/* node card: shared by flow, compare, stack */
-.node {
-  position: absolute; width: 220px; background: var(--surface); border: 1.5px solid var(--edge);
-  border-radius: 12px; padding: 11px 13px 12px; display: flex; gap: 11px; align-items: flex-start;
-}
-.node .ic { flex: none; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; }
-.node .ic svg { width: 19px; height: 19px; }
-.node .tx { min-width: 0; }
-.node b { display: block; color: var(--ink); font-size: 15.5px; margin: 1px 0 2px; }
-.node b em { font-style: normal; }
-.node .does { font-size: 13.5px; color: var(--muted); display: block; }
-.node.external { border-style: dashed; border-color: var(--amber); }
-.node.changed { border: 2px solid var(--hilite-edge); box-shadow: 0 0 0 5px var(--hilite-glow); }
-.node.new { border: 2px solid var(--ok-edge); }
-.node.removed { border: 2px dashed var(--fail-edge); opacity: .75; }
-.node.removed b em { text-decoration: line-through; }
-.node.external.changed, .node.external.new { border-style: dashed; }
-.node.faded, .faded { opacity: .32; }
-
-.tag {
-  display: inline-block; font-style: normal; font-size: 10.5px; font-weight: 800; letter-spacing: .08em;
-  padding: 3px 7px; border-radius: 999px; vertical-align: 2px; margin-left: 8px; line-height: 1.1;
-  background: var(--hilite); color: var(--bg); text-transform: uppercase;
-}
-.tag.new { background: var(--ok); }
-.tag.removed { background: var(--fail); }
-.tag.plain { background: var(--edge); color: var(--ink); }
-
-.group { position: absolute; border: 1.5px dashed var(--edge); border-radius: 16px; background: var(--surface-alt); }
-.group .gl { position: absolute; top: 12px; left: 18px; }
-
-.elabel {
-  position: absolute; display: flex; align-items: flex-start; gap: 6px; font-size: 13px; line-height: 1.3;
-  color: var(--body); background: var(--bg); padding: 2px 7px 2px 3px; border-radius: 10px; max-width: 150px;
-}
-.elabel.nonum { padding-left: 7px; }
-.dir-right .elabel { max-width: 118px; }
-.num {
-  flex: none; font-style: normal; font-weight: 800; font-size: 11px; width: 19px; height: 19px; border-radius: 50%;
-  display: grid; place-items: center; background: var(--muted); color: var(--bg);
-}
-.num.later { background: var(--amber); }
-.num.changed { background: var(--hilite); }
-
-svg.wires { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
-
-.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; font-size: 13px; color: var(--muted); align-items: center; }
-.legend svg { vertical-align: middle; margin-right: 6px; }
-.note { margin-top: 16px; font-size: 13.5px; color: var(--muted); }
+/* The page and SVG share the same palette. Layout belongs to the drawing. */
+:root { background: var(--bg); color: var(--body); font: 16px/1.45 var(--sans); }
+body { margin: 0; }
+*, *::before, *::after { box-sizing: border-box; }
+:where(svg) { fill: var(--body); }
+:where(h1,h2,h3,strong) { color: var(--ink); }
+:where(code,.mono) { font-family: var(--mono); }

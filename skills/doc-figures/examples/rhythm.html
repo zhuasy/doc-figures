@@ -1,0 +1,16 @@
+<style>
+body { padding: 32px; }
+h1 { font-size: 22px; margin: 0 0 24px; }
+.strip { display: grid; grid-template-columns: repeat(24, 1fr); gap: 4px; align-items: end; height: 84px; }
+i { height: 22px; background: var(--edge); border-radius: 3px; }
+i:nth-child(4n+1) { height: 100%; background: var(--hilite); }
+i:nth-child(4n+3) { height: 56%; background: var(--line); }
+p { color: var(--muted); margin: 16px 0 0; }
+</style>
+<h1>One accent every four beats</h1>
+<div class="strip">
+  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+</div>
+<p>Each tall mark starts a new measure.</p>
